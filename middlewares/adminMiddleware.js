@@ -1,5 +1,5 @@
 const jwt = require("jsonwebtoken");
-const User = require("../models/userModel"); // ⚠️ Adjust path to your user model
+const User = require("../models/userModel"); 
 
 const adminAuthMiddleware = async (req, res, next) => {
   try {

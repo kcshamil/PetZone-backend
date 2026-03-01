@@ -24,7 +24,7 @@ const jwtMiddleware = (req, res, next) => {
     
     try {
         // Verify token
-        const jwtResponse = jwt.verify(token, process.env.JWTSECRET);
+        const jwtResponse = jwt.verify(token, process.env.JWT_SECRET);
         console.log(jwtResponse);
         
         // Attach payload to request

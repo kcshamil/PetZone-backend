@@ -27,7 +27,7 @@ petstoreServer.use(express.urlencoded({ extended: true, limit: "50mb" }));
 petstoreServer.get("/", (req, res) => {
   res
     .status(200)
-    .send(`<h1>petstore Server Started...... And Waiting for Client Request</h1>`);
+    .send(`<h1>PetStore Server Started...... And Waiting for Client Request</h1>`);
 });
 
 // Use routers
@@ -85,7 +85,7 @@ const PORT = process.env.PORT || 3000;
 petstoreServer.listen(PORT, () => {
   console.log("petstore Server Started...... And Waiting for Client Request");
   console.log(`Server running on http://localhost:${PORT}`);
-  console.log("Max payload size: 50MB (supports base64 image uploads)");
+  // console.log("Max payload size: 50MB (supports base64 image uploads)");
 });
 
 module.exports = petstoreServer;
