@@ -14,7 +14,7 @@ const petstoreServer = express();
 // CORS (allow cookies if you use jwt cookie)
 petstoreServer.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: "https://petztore-frontend.vercel.app/",
     credentials: true,
   })
 );
