@@ -211,18 +211,20 @@ exports.createCheckoutSession = async (req, res) => {
     }));
 
     const session = await stripe.checkout.sessions.create({
-      payment_method_types: ['card'],
-      line_items: lineItems,
-      mode: 'payment',
-      // Collect email from customer on Stripe checkout page
-      billing_address_collection: 'auto',
-      success_url: `${CLIENT_URL}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url:  `${CLIENT_URL}/payment-error?session_id={CHECKOUT_SESSION_ID}`,
-      metadata: {
-        cartItems: JSON.stringify(cart.map(i => ({ id: i._id, qty: i.quantity }))),
-        cartFull: JSON.stringify(cartMeta).slice(0, 490),
-      },
-    });
+  payment_method_types: ['card'],
+  line_items: lineItems,
+  mode: 'payment',
+
+  billing_address_collection: 'auto',
+
+  success_url: `https://petztore-frontend.vercel.app/payment-success?session_id={CHECKOUT_SESSION_ID}`,
+  cancel_url: `https://petztore-frontend.vercel.app/payment-error?session_id={CHECKOUT_SESSION_ID}`,
+
+  metadata: {
+    cartItems: JSON.stringify(cart.map(i => ({ id: i._id, qty: i.quantity }))),
+    cartFull: JSON.stringify(cartMeta).slice(0, 490),
+  },
+});
 
     res.status(200).json({ success: true, url: session.url, sessionId: session.id });
   } catch (error) {
