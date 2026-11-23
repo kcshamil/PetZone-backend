@@ -11,11 +11,18 @@ require("./config/db");
 
 const petstoreServer = express();
 
-// CORS (allow cookies if you use jwt cookie)
+// CORS configuration
+const allowedOrigins = [
+  "https://petztore-frontend.vercel.app",
+  "http://localhost:5173"
+];
+
 petstoreServer.use(
   cors({
-    origin: "https://petztore-frontend.vercel.app",
+    origin: allowedOrigins,
     credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
   })
 );
 
@@ -25,9 +32,7 @@ petstoreServer.use(express.urlencoded({ extended: true, limit: "50mb" }));
 
 // Home route
 petstoreServer.get("/", (req, res) => {
-  res
-    .status(200)
-    .send(`<h1>PetStore Server Started...... And Waiting for Client Request</h1>`);
+  res.status(200).send(`<h1>PetStore Server Started...... And Waiting for Client Request</h1>`);
 });
 
 // Use routers
