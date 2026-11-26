@@ -87,10 +87,11 @@ petstoreServer.use((err, req, res, next) => {
 
 // Start server
 const PORT = process.env.PORT || 3000;
-petstoreServer.listen(PORT, () => {
-  console.log("petstore Server Started...... And Waiting for Client Request");
-  console.log(`Server running on http://localhost:${PORT}`);
-  // console.log("Max payload size: 50MB (supports base64 image uploads)");
-});
+
+if (process.env.VERCEL !== "1") {
+  petstoreServer.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
+  });
+}
 
 module.exports = petstoreServer;
